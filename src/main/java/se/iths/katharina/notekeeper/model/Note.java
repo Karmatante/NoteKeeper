@@ -16,6 +16,11 @@ public class Note {
         this.title = title;
     }
 
+    public Note() {
+    }
+
+    //region Getter
+
     public String getId() {
         return id;
     }
@@ -24,37 +29,49 @@ public class Note {
         return title;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
     public String getContent() {
         return content;
     }
 
-    public void setContent(String content) {
-        this.content = content;
-    }
-
-    public Boolean getArchived() {
+    public Boolean isArchived() {
         return archived;
-    }
-
-    public void setArchived(Boolean archived) {
-        this.archived = archived;
     }
 
     public Integer getPriority() {
         return priority;
     }
 
+    //endregion
+
+    //region Setter
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public void setArchived(Boolean archived) {
+        this.archived = archived;
+    }
+
     public void setPriority(Integer priority) {
         this.priority = priority;
     }
 
+    //endregion
+
+
     @Override
     public String toString() {
-        return "Note{id='" + id + "', title='" + title + "', content='"
-                + content + "', archived=" + archived + ", priority=" + priority + "}";
+        return "Note{" +
+                "id='" + id + '\'' +
+                ", title='" + title + '\'' +
+                ", content='" + content + '\'' +
+                ", archived=" + archived +
+                ", priority=" + priority +
+                '}';
     }
 }
