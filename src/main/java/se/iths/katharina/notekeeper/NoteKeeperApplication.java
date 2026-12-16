@@ -10,6 +10,7 @@ import java.util.List;
 
 @SpringBootApplication
 public class NoteKeeperApplication implements CommandLineRunner {
+
     private final NoteService noteService;
 
     public NoteKeeperApplication(NoteService noteService) {
@@ -22,49 +23,57 @@ public class NoteKeeperApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // Utan programargument: skapa tre anteckningar och visa alla.
-        String command = args.length == 0 ? "create" : args[0];
 
         try {
-            switch (command) {
-                case "create" -> {
-                    noteService.createNote("Handlingslista", null, null, null);
-                    noteService.createNote("Repetera MongoDB", "Träna på sökningar.", null, 2);
-                    noteService.createNote("Läs kursmaterialet", "Läs igenom service-lagret.", false, 1);
-                    printNotes();
-                }
-                case "list" -> printNotes();
-                case "update" -> {
-                    noteService.updateNote(readId(args), "Uppdaterad anteckning", null, true, 3);
-                    IO.println("Anteckningen har uppdaterats.");
-                    printNotes();
-                }
-                case "delete" -> {
-                    noteService.deleteNote(readId(args));
-                    IO.println("Anteckningen har tagits bort.");
-                    printNotes();
-                }
-                case "test-title" -> noteService.createNote("", null, null, 2);
-                case "test-priority" -> noteService.createNote("Test", null, null, 5);
-                case "test-id" -> noteService.updateNote("", "Test", null, null, 2);
-                default -> IO.println("Okänt kommando. Se README.md för tillgängliga programargument.");
+            // CREATE
+            IO.println("\n--- Skapa anteckningar ---");
+
+            noteService.createNote("Handlingslista", null, null, null);
+            noteService.createNote("MongoDB", "Träna på sökningar", null, 2);
+            noteService.createNote("Kursmaterial", "Läs om service-lagret", false, 1);
+
+            IO.println("Anteckningarna har skapats.");
+
+            // READ
+            IO.println("\n--- Visa alla anteckningar ---");
+
+            List<Note> notes = noteService.findAll();
+
+            for (Note note : notes) {
+                IO.println(note);
             }
+
+            // UPDATE
+            IO.println("\n--- Uppdatera anteckning ---");
+
+            IO.println("Ange id:");
+            String id = IO.readln();
+
+            noteService.updateNote(id, "Ny titel", "Nytt innehåll", true, 3);
+
+            IO.println("Anteckningen har uppdaterats.");
+
+            notes = noteService.findAll();
+
+            for (Note note : notes) {
+                IO.println(note);
+            }
+
+            // DELETE
+            IO.println("\n--- Ta bort anteckning ---");
+
+            noteService.deleteNote(id);
+
+            IO.println("Anteckningen har tagits bort.");
+
+            notes = noteService.findAll();
+
+            for (Note note : notes) {
+                IO.println(note);
+            }
+
         } catch (IllegalArgumentException e) {
             IO.println("Fel: " + e.getMessage());
-        }
-    }
-
-    private String readId(String[] args) {
-        if (args.length != 2 || args[1].isBlank()) {
-            throw new IllegalArgumentException("Ange ett id som programargument efter kommandot.");
-        }
-        return args[1];
-    }
-
-    private void printNotes() {
-        List<Note> notes = noteService.findAll();
-        for (Note note : notes) {
-            IO.println(note);
         }
     }
 }
