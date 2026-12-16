@@ -1,4 +1,7 @@
 package se.iths.katharina.notekeeper.repository;
 
-public interface NoteRepository {
+import org.springframework.data.mongodb.repository.MongoRepository;
+import se.iths.katharina.notekeeper.model.Note;
+
+public interface NoteRepository extends MongoRepository<Note, String> {
 }
